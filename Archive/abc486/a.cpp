@@ -1,7 +1,5 @@
-#include <atcoder/all>
 #include <bits/stdc++.h>
 using namespace std;
-using namespace atcoder;
 #define rep(i,n) for (ll i = 0; i < (n); ++i)
 template<typename T> inline bool chmax(T &a, T b) { return ((a < b) ? (a = b, true) : (false)); }
 template<typename T> inline bool chmin(T &a, T b) { return ((a > b) ? (a = b, true) : (false)); }
@@ -14,8 +12,13 @@ int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
     ll N;
-    cin >> N;
-    ll ans=0;
-    cout<<ans<<endl;
+    cin >> N; string S; cin>>S;
+    for(auto c:S){
+        if(c=='A')cout<<"Alpha ";
+        if(c=='B')cout<<"Bravo ";
+        if(c=='C')cout<<"Charlie ";
+
+    }
+    cout<<endl;
     return 0;
 }
