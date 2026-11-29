@@ -15,30 +15,6 @@ int main(){
     cin.tie(NULL);
     ll N;
     cin >> N;
-<<<<<<< HEAD
-    ll M = 100001;
-    vector<ll> A(M);
-    rep(i,N) {
-        ll a; cin>>a;
-        A[a]++;
-    }
-
-    ll ans = 0;
-    rep(i,M){
-        ans += A[i] * i;
-    }
-
-    int Q; cin>>Q;
-    while(Q--){
-        ll b,c; cin>>b>>c;
-        ans -= A[b] * b;
-        ans += A[b] * c;
-        A[c] += A[b];
-        A[b] = 0;
-        cout<<ans<<endl;
-    }
-
-=======
     vector<ll> A(N);
     rep(i,N) cin>>A[i];
 
@@ -52,6 +28,5 @@ int main(){
         uv[u].emplace_back(v);
         uv[v].emplace_back(u);
     }
->>>>>>> 48f498569788a15edf75f47ebe405de0ad692429
     return 0;
 }
