@@ -13,20 +13,23 @@ const int INFi = 0x0F0F0F0F;
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    ll N;
-    cin >> N;
-    vector<ll> A(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    ll N,K;
+    string S;
+    cin >> N >> K >> S;
+    set<int> st;
+    rep(i,N){
+        if(S[i]=='o')st.insert(i);
     }
+    ll ans= 0;
+    while(!st.empty()){
+        ans++;
+        auto a = *st.begin();
+        st.erase(a);
+        while(st.contains(a+K)){
+            st.erase(a+K);
+            a+=K;
+        }
+    }
+    cout << ans << endl;
     return 0;
 }
