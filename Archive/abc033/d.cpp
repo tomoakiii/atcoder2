@@ -5,7 +5,7 @@
 using namespace std;
 #define rep(i,n) for (int i = 0; i < (n); ++i)
 using ll = long long;
-using ld = long double;
+
 struct V {
   ll x, y; int i;
   V(ll x=0, ll y=0, int i=-1): x(x), y(y), i(i) {}
@@ -15,59 +15,62 @@ struct V {
     if (up() != a.up()) return up();
     return cross(a) > 0;
   }
-  ll dot(const V& a) const {return x*a.x+y*a.y};
 };
 
 int main() {
-    ll N; cin>>N;
-    vector<ll> X(N),Y(N);
-    rep(i,N) {
-        cin>>X[i]>>Y[i];
+  int N;
+  cin >> N;
+  vector<ll> X(N),Y(N);
+  rep(i,N)cin>>X[i]>>Y[i];
+  ll dig=0, big=0;
+  rep(i,N){
+    vector<V> ps(N-1);
+    int id = 0;
+    rep(j,N){
+      if(i!=j){
+        V node;
+        node.x = X[j]-X[i];
+        node.y = Y[j]-Y[i];
+        node.i = id;
+        ps[id] = node;
+        id++;
+      }
     }
-    rep(i,N) {
-        vector<V> ang(N-1);
-        int id=0;
-        rep(j,N) if(i!=j) {
-            ld x = X[j]-X[i];
-            ld y = Y[j]-Y[i];
-            ang[id++] = V(x,y);
+    sort(ps.begin(), ps.end());
+    //reverse(ps.begin(),ps.end());
+    rep(j,N-1)ps.push_back(ps[j]);
+    int r = 0, r2 = 0;
+    auto dot = [](V a, V b)->ll{
+      return (a.y*b.x + a.x*b.y);
+    };
+    auto cross = [](V a, V b)->ll{
+      return (a.x*b.y - a.y*b.x);
+    };
+    rep(l,N-1){
+      if(r2<l)r2=l;
+      if(r<l)r=l;
+      while(cross(ps[l], ps[r2+1]) > 0){
+        r2++;
+      }
+      if(l==r)continue;
+      while(r+1<=r2){
+        ll d = dot(ps[l], ps[r+1]);
+        if(d <= 0){
+          r++;
+        }else{
+          break;
         }
-        sort(ang.begin(), ang.end());
-        int l=0, r=1;
-        rep(l,N-1) {
-            ll c = ang[r]-ang[l];
-            if(c>=91) continue;
-            X
-        }
-        ll sm = 0;
-
+      }
+      ll d = dot(ps[l], ps[r]);
+      if(d == 0) {
+        dig++, big+=r2-r;
+      } else {
+        big+=r2-r+1;
+      }
     }
-
-
-  int n, q;
-  cin >> n >> q;
-  vector<V> ps(n);
-  rep(i,n) cin >> ps[i].x >> ps[i].y, ps[i].i = i;
-
-  sort(ps.begin(), ps.end());
-  vector<int> idx(n);
-  rep(i,n) idx[ps[i].i] = i;
-
-  vector<int> l(n), r(n,n-1);
-  rep(i,n-1) if (ps[i] < ps[i+1]) l[i+1] = i+1; else  l[i+1] = l[i];
-  for (int i = n-2; i >= 0; i--) {
-    if (ps[i] < ps[i+1]) r[i] = i; else r[i] = r[i+1];
   }
-
-  rep(qi,q) {
-    int a, b;
-    cin >> a >> b;
-    --a; --b;
-    swap(a,b);
-    a = l[idx[a]];
-    b = r[idx[b]];
-    if (a > b) b += n;
-    cout << (b-a+1) << endl;
-  }
+  ll tot = N * (N-1) * (N-2) / 6;
+  ll small = tot-dig-big;
+  cout << small << " " << dig << " " << big << endl;
   return 0;
 }
