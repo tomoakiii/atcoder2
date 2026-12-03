@@ -18,7 +18,7 @@ struct V {
 };
 
 int main() {
-  int N;
+  ll N;
   cin >> N;
   vector<ll> X(N),Y(N);
   rep(i,N)cin>>X[i]>>Y[i];
@@ -41,7 +41,7 @@ int main() {
     rep(j,N-1)ps.push_back(ps[j]);
     int r = 0, r2 = 0;
     auto dot = [](V a, V b)->ll{
-      return (a.y*b.x + a.x*b.y);
+      return (a.x*b.x + a.y*b.y);
     };
     auto cross = [](V a, V b)->ll{
       return (a.x*b.y - a.y*b.x);
@@ -52,10 +52,10 @@ int main() {
       while(cross(ps[l], ps[r2+1]) > 0){
         r2++;
       }
-      if(l==r)continue;
-      while(r+1<=r2){
+      if(l==r2)continue;
+      while(r+1<=r2 && r+1<ps.size()){
         ll d = dot(ps[l], ps[r+1]);
-        if(d <= 0){
+        if(d >= 0){
           r++;
         }else{
           break;
@@ -65,7 +65,7 @@ int main() {
       if(d == 0) {
         dig++, big+=r2-r;
       } else {
-        big+=r2-r+1;
+        big+=r2-r;
       }
     }
   }
