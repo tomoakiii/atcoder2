@@ -14,28 +14,26 @@ int main(){
     ll N,K;
     cin >> N >> K;
     string S; cin>>S;
+    string T = S;
     string ans;
-    auto func = [&](auto func, string T, int R, int p) -> void{
-        ans = T;
-        if(R == 0) return;
-        if(p == N-1) return;
-        int x;
-        char mn = 'z'+1;
-        for(int i = p+1; i<N; i++) {
-            if(chmin(mn, T[i])) {
-                x = i;
+    sort(T.begin(), T.end());
+    string B(N, '?');
+    vector<int> cnm('z'-'a'+1);
+    multiset<char> st;
+    for(auto c:S)cnm[c-'a']++;
+    for(auto c:S)st.insert('a');
+
+
+
+    rep(i,N){
+        rep(j,N){
+            B[i] = T[j];
+            st2.erase(st2.find(T[j]));
+            for(int k=i+1; k<N; k++){
+                B[k] =
             }
         }
-        if(mn < T[p]) {
-            swap(T[p], T[x]);
-            int sm = 0;
-            rep(i,N) if(S[i]!=T[i]) sm++;
-            func(func, T, K-sm, p+1);
-            return;
-        }
-        func(func, T, R, p+1);
-    };
-    func(func, S, K, 0);
+    }
     cout << ans << endl;
     return 0;
 }
