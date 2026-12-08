@@ -29,38 +29,41 @@ int main(){
     }
     sort(v.rbegin(),v.rend());
     for(auto a:v){
-        vector<ll> pos;
-        vector<ll> neg;
+        deque<ll> pos;
+        deque<ll> neg;
         rep(i,N){
             ll d = A[i]%a;
             if(d <= a-d) pos.push_back(d);
             else neg.push_back(a-d);
         }
+        sort(pos.rbegin(),pos.rend());
+        sort(neg.rbegin(),neg.rend());
+
         ll cnt = 0;
-        while(!pos.empty() && !neg.empty()){
-            if(pos.back() < neg.back()){
+        while(!pos.empty() || !neg.empty()){
+            if(pos.empty())swap(pos,neg);
+            if(!pos.empty() && !neg.empty()){
+                if(pos.back() > neg.back()) swap(pos,neg);
                 neg[neg.size()-1] -= pos.back();
                 cnt += pos.back();
                 pos.pop_back();
-            }else if(pos.back() > neg.back()){
-                pos[pos.size()-1] -= neg.back();
-                cnt += neg.back();
-                neg.pop_back();
-            }else{
-                cnt += neg. back();
+                if(neg[neg.size()-1]==0) neg.pop_back();
+            }else if(neg.empty()){
+                int sz = pos.size();
+                pos[0] += pos[sz-1];
+                cnt += pos[sz-1];
                 pos.pop_back();
-                neg.pop_back();
+                if(pos[0] == a) pos.pop_front();
+                else if(2*pos[0] > a) {
+                    neg.push_back(a-pos[0]);
+                    pos.pop_front();
+                }
             }
+            sort(pos.rbegin(), pos.rend());
+            sort(neg.rbegin(), neg.rend());
+
         }
-        ll sm=0;
-        for(auto p:pos){
-            sm+=p;
-        }
-        cnt += sm/2;
-        for(auto p:neg){
-            sm+=p;
-        }
-        cnt += sm/2;
+
         if(cnt<=K){
             cout << a << endl;
             return 0;
