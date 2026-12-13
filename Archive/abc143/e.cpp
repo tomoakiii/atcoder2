@@ -25,10 +25,35 @@ int main(){
         if(w>L) dp[u][v] = dp[v][u] = INF;
         else dp[u][v] = 0;
     }
+    typedef pair<ll, pair<int,int>> pli;
+    priority_queue<pli, vector<pli>, greater<pli>> que;
     rep(k,N)rep(i,N)rep(j,N){
         chmin(dist[i][j], dist[i][k] + dist[k][j]);
-        if(dist[i][j] <= L) dp[i][j] = 0;
-        chmin(dp[i][j], dp[i][k] + dp[k][j]);
+    }
+    rep(i,N) rep(j,N) if(dist[i][j] <= L) {
+        dp[i][j] = 0;
+        que.push({0,{i,j}});
+    }
+    while(!que.empty()){
+        auto [d, ij] = que.top();
+        auto [i,j] = ij;
+        que.pop();
+        rep(k,N){
+            if(chmin(dp[i][k], dp[i][j] + dp[j][k] + 1)){
+                chmin(dp[k][i], dp[i][k]);
+                que.push({dp[i][k], {i,k}});
+            }
+            if(chmin(dp[j][k], dp[j][i] + dp[i][k] + 1)){
+                chmin(dp[k][j], dp[j][k]);
+                que.push({dp[j][k], {j,k}});
+            }
+        }
+    }
+    int Q; cin>>Q;
+    while(Q--){
+        int s,t; cin>>s>>t; s--,t--;
+        if(dp[s][t] == INF) cout << -1 << endl;
+        else cout << dp[s][t] << endl;
     }
     return 0;
 }

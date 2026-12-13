@@ -11,28 +11,35 @@ const ll INF = 0x0F0F0F0F0F0F0F0F;
 const int INFi = 0x0F0F0F0F;
 
 int main(){
-    ll N;
-    cin >> N;
-    vector<ll> A(N);
-    rep(i,N) cin>>A[i];
-
-    string S;
-    cin >> S;
-
-    ll N;
-    cin >> N;
-    vector<string> S(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    ll H,W;
+    cin >> H >> W;
+    vector A(H, vector<int>(W));
+    vector B(H, vector<int>(W));
+    rep(i,H)rep(j,W) cin>>A[i][j];
+    rep(i,H)rep(j,W) cin>>B[i][j];
+    ll M = H+W-1;
+    ll ans = INF;
+    int P = 80*M + 1;
+    int offs = P;
+    P *= 2;
+    vector dp(H, vector<bitset<25601>>(W));
+    dp[0][0][offs + A[0][0] - B[0][0]] = true;
+    dp[0][0][offs - A[0][0] + B[0][0]] = true;
+    rep(i,H) rep(j,W) {
+        if(i<H-1) {
+            int d = abs(A[i+1][j] - B[i+1][j]);
+            dp[i+1][j] |= (dp[i][j] << d);
+            dp[i+1][j] |= (dp[i][j] >> d);
+        }
+        if(j<W-1) {
+            int d = abs(A[i][j+1] - B[i][j+1]);
+            dp[i][j+1] |= (dp[i][j] << d);
+            dp[i][j+1] |= (dp[i][j] >> d);
+        }
     }
+    rep(x, P){
+        if(dp[H-1][W-1][x]) chmin(ans, abs(x-offs));
+    }
+    cout << ans << endl;
     return 0;
 }

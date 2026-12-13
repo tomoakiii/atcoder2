@@ -11,16 +11,24 @@ const ll INF = 0x0F0F0F0F0F0F0F0F;
 const int INFi = 0x0F0F0F0F;
 
 int main(){
-    ll N;
-    cin >> N;
-    vector A(N, 0);
-
-    ll sm = 0;
+    ll N,K;
+    cin >> N >> K;
+    vector A(N+1, 0);
+    vector dp(K, vector<ll>(N+1));
     rep(i, N) {
-        cin >> A[i];
-        sm += A[i];
+        cin >> A[i+1];
     }
-    
-    cout << sm << endl;
+    rep(i,N) dp[i%K][i+1] = A[i+1] - A[i];
+    rep(k,K) rep(i,N) dp[k][i+1] += dp[k][i];
+    int Q; cin>>Q;
+    while(Q--){
+        int l,r; cin>>l>>r;
+        bool flg=true;
+        rep(k,K){
+            if(dp[k][r]-dp[k][l-1] != 0)flg=false;
+        }
+        if(flg) cout<<"Yes"<<endl;
+        else cout<<"No"<<endl;
+    }
     return 0;
 }
