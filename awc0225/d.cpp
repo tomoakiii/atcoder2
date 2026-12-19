@@ -1,32 +1,48 @@
-#include <atcoder/all>
 #include <bits/stdc++.h>
 using namespace std;
-using namespace atcoder;
-#define rep(i,n) for (ll i = 0; i < (n); ++i)
-template<typename T> inline bool chmax(T &a, T b) { return ((a < b) ? (a = b, true) : (false)); }
-template<typename T> inline bool chmin(T &a, T b) { return ((a > b) ? (a = b, true) : (false)); }
+#define rep(i,n) for (int i = 0; i < (n); ++i)
+using ll = long long;
 
-typedef long long ll;
-const ll INF = 0x0F0F0F0F0F0F0F0F;
-const int INFi = 0x0F0F0F0F;
+struct V {
+  ll x, y; int i;
+  V(ll x=0, ll y=0, int i=-1): x(x), y(y), i(i) {}
+  ll cross(const V& a) const { return x*a.y - y*a.x;}
+  ll dot(const V& a) const { return x*a.x + y*a.y;}
+  ll dist() { return x*x + y*y; }
+  V toV(const V& a) { return V(a.x-x, a.y-y); } // 自信から他ノードAに向かうベクトル
+  V rev() { return V(-x, -y); } // 反転ベクトル
+};
 
-int main(){
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    ll N;
-    cin >> N;
-    vector<ll> A(N);
-    rep(i,N) cin>>A[i];
 
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+int main() {
+    ll N,L,R; cin>>N>>L>>R;
+
+    ll ans= 0;
+    rep(i,N){
+        ll x,y;
+        cin>>x>>y;
+        V V1(x,y);
+        cin>>x>>y;
+        V V2(x,y);
+        if(V1.dist() > R*R) continue;
+        if(V2.dist() > R*R) continue;
+        if(V1.dist() < L*L) continue;
+        if(V2.dist() < L*L) continue;
+        V dV1 = V1.toV(V2);
+        V dV2 = V2.toV(V1);
+        if(V1.rev().dot(dV1) <= 0) {
+            ans++; continue;
+        }
+        if(V2.rev().dot(dV2) <= 0) {
+            ans++; continue;
+        }
+        __uint128_t S = abs(V1.cross(V2));
+        __uint128_t l = dV1.dist();
+        if(L*L*l > S*S) {
+            continue;
+        }
+        ans++;
     }
+    cout<<ans<<endl;
     return 0;
 }

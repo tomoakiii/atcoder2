@@ -15,7 +15,12 @@ struct V {
     if (up() != a.up()) return up();
     return cross(a) > 0;
   }
+  ll dot(const V& a) const { return x*a.x + y*a.y;}
+  ll dist() { return x*x + y*y; }
+  V toV(const V& a) { return V(a.x-x, a.y-y); } // 自信から他ノードAに向かうベクトル
+  V rev() { return V(-x, -y); } // 反転ベクトル
 };
+
 
 int main() {
   int n, q;
