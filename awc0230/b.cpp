@@ -13,20 +13,14 @@ const int INFi = 0x0F0F0F0F;
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    ll N;
-    cin >> N;
-    vector<ll> A(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    ll N,X;
+    cin >> N >> X;
+    ll mx=0,ans=-1;
+    rep(i,N) {
+        ll a,x; cin>>a>>x;
+        if(a>X)continue;
+        if(chmax(mx,x)) ans=i+1;
     }
+    cout<<ans<<endl;
     return 0;
 }
