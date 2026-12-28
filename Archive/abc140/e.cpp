@@ -15,24 +15,36 @@ int main(){
     cin >> N;
     vector<ll> A(N);
     rep(i,N) cin>>A[i];
-
-    string S;
-    cin >> S;
-
-    ll N;
-    cin >> N;
-    vector<string> S(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    vector<int> pre(N,-1), nex(N,N);
+    deque<pair<ll,int>> que;
+    rep(i,N){
+        while(!que.empty() && que.back().first < A[i]) que.pop_back();
+        if(!que.empty())pre[i] = que.back().second;
+        que.push_back({A[i],i});
     }
+    que.clear();
+    for(int i=N-1;i>=0;i--){
+        while(!que.empty() && que.front().first < A[i]) que.pop_front();
+        if(!que.empty())nex[i] = que.front().second;
+        que.push_front({A[i],i});
+    }
+    ll ans = 0;
+    rep(i,N){
+        if(A[i] == N) continue;
+
+        if(pre[i] == -1){
+            int j = nex[nex[i]];
+            ans += A[i] * (j - 1);
+        }else if(nex[i] == N){
+            int j = pre[pre[i]];
+            ans += A[i] * (N - j - 1);
+        } else {
+            int l = pre[pre[i]];
+            int r = nex[nex[i]];
+            ans += A[i] * (r - l - 1);
+
+        }
+    }
+    cout << ans << endl;
     return 0;
 }
