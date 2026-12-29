@@ -9,37 +9,51 @@ template<typename T> inline bool chmin(T &a, T b) { return ((a > b) ? (a = b, tr
 typedef long long ll;
 const ll INF = 0x0F0F0F0F0F0F0F0F;
 const int INFi = 0x0F0F0F0F;
-
+typedef modint998244353 mint;
 int main(){
-    ll N, S;
-    cin >> N >> S;    
-    vector<ll> A(N), B(N);
-    rep(i, N) cin >> A[i] >> B[i];
-    vector dp(N+1, vector<ll>(S+1, -INF));
-    dp[0][0] = 1;
-    rep(i,N) {
-        rep(k, S) {
-            if(dp[i][k] == -INF) continue;
-            if(k+A[i] <= S) dp[i+1][k+A[i]] = 1;
-            if(k+B[i] <= S) dp[i+1][k+B[i]] = 1;
+    ll N, M;
+    cin >> N >> M;
+    vector A(N, vector<int>(M));
+    rep(i,N){
+        int T; cin>>T;
+        rep(j,T){
+            int a; cin>>a; a--;
+            A[i][a]=true;
         }
     }
-    if(dp[N][S] == -INF) {
-        cout << "Impossible" << endl;
+    vector<int> S(M),P(M);
+    rep(i,M)cin>>S[i];
+    rep(i,min(N,M)){
+        for(int j=i;j<N;j++){
+            if(A[j][i]){
+                swap(A[i],A[j]);
+                break;
+            }
+        }
+        rep(k,N){
+            if(k==i)continue;
+            if(A[k][i]) {
+                rep(j,M)A[k][j]^=A[i][j];
+            }
+        }
+    }
+    rep(i,min(N,M)){
+        if(S[i]==1){
+            rep(j,M)P[j]^=A[i][j];
+        }
+    }
+    if(S!=P){
+        cout<<0<<endl;
         return 0;
     }
-    vector<string> ans(N);
-    ll c = S;
-    for(int i=N-1; i>=0; i--) {
-        if(c-A[i] >= 0 && dp[i][c-A[i]] == 1) {
-            ans[i] = "A";
-            c -= A[i];
-        } else {
-            ans[i] = "B";
-            c -= B[i];
-        }
+    ll cnt=0;
+    rep(i,N){
+        if(A[i]==vector<int>(M,0))cnt++;
     }
-    for(auto s: ans) cout << s;
-    cout << endl;
+    mint ans=1;
+    rep(i,cnt)ans*=2;
+    cout<<ans.val()<<endl;
+    rep(i,N)rep(j,M)cerr<<A[i][j]<<" \n"[j==M-1];
+
     return 0;
 }
