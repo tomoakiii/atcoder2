@@ -21,53 +21,33 @@ F id() {return 0;}
 
 int main(){
     ll N; cin>>N;
-    vector uv(N, vector<int>{});
+    queue<int> que;
+    vector<bool> visit(N);
+    vector S(N,vector<int>(2));
     rep(i,N) {
         ll u, v; cin>>u>>v; u--,v--;
-        uv[u].push_back(i); // u, vを持っているもののリストにiを追加する
-        uv[v].push_back(i);
+        S[i][0] = u;
+        S[i][1] = v;
+        if(u==i||v==i)que.push(i);
     }
-    vector<deque<int>> dque;
-    vector<int> visit(N, -1);
-    vector<int> nxnode{};
-    rep(i,N) {
-        if(visit[i]!=-1) continue;
-        dque.push_back({});
-        nxnode.push_back(-1);
-        int sz = dque.size() - 1;
-        visit[i] = sz;
-        queue<int> que;
-        que.push(i);
-        while(!que.empty()) {
-            auto q = que.front();
-            que.pop();
-            dque[sz].push_back(q);
-            for(auto nx: uv[q]) {
-                if(visit[nx] == -1) {
-                    visit[nx] = sz;
-                    que.push(nx);
-                    continue;
-                } else {
-                    if(visit[nx] != sz) nxnode[sz] = visit[nx];
-                }
-            }
-        }
-    }
-
     vector<int> ans;
-    int c = dque.size()-1;
-    while(true) {
-        for(auto d: dque[c]) {
-            ans.push_back(d);
+    int rem=N;
+    while(!que.empty()){
+        auto q=que.front();
+        que.pop();
+        if(visit[q])continue;
+        visit[q]=true;
+        ans.push_back(1+q);
+        rem--;
+        rep(k,2){
+            int u = S[q][k];
+            if(!visit[u])que.push(u);
         }
-        c = nxnode[c];
-        if(c == -1) break;
     }
-    if(ans.size() != N) {
-        cout<<-1<<endl;
-        return 0;
+    if(rem>0) cout<<-1<<endl;
+    else{
+        reverse(ans.begin(),ans.end());
+        for(auto a:ans)cout<<a<<endl;
     }
-    //reverse(ans.begin(), ans.end());
-    for(auto a:ans) cout<<1+a<<endl;
     return 0;
 }

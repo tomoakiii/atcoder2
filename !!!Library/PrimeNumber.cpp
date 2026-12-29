@@ -72,6 +72,36 @@ vector<unordered_set<ll>> prime_factorization_vector(vector<ll> &vec, ll M) {
     }
     return ret;
 }
+vector<unordered_map<ll,int>> prime_factorization_vector(vector<ll> &vec, ll M) {
+    vector<bool> is_prime(M + 1, true );
+    vector<ll> pre(M+1);
+    vector<ll> P;
+    rep(j,M+1) pre[j] = j;
+    for( ll i = 2; i*i <= M; i++ )
+    {
+        if( is_prime[ i ] )
+        {
+            for( ll j = 2 * i; j <= M; j += i )
+            {
+                is_prime[ j ] = false;
+                pre[ j ] = i;
+            }
+        }
+    }
+    int sz = vec.size();
+    vector<unordered_map<ll,int>> ret(sz);
+    rep(i, sz) {
+        ll v = vec[i];
+        while(v != 1) {
+            ll p = pre[v];
+            ret[i][p]++;
+            // cerr<<i<<" "<<p<<endl;
+            v /= p;
+        }
+    }
+    return ret;
+}
+
 
 
 
