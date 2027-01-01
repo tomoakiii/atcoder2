@@ -23,18 +23,18 @@ struct V {
 
 
 int main() {
-  int n, q;
-  cin >> n >> q;
-  vector<V> ps(n);
-  rep(i,n) cin >> ps[i].x >> ps[i].y, ps[i].i = i;
+  ll N, q;
+  cin >> N >> q;
+  vector<V> ps(N);
+  rep(i,N) cin >> ps[i].x >> ps[i].y, ps[i].i = i;
 
   sort(ps.begin(), ps.end());
-  vector<int> idx(n);
+  vector<int> idx(N);
   rep(i,n) idx[ps[i].i] = i;
 
-  vector<int> l(n), r(n,n-1);
-  rep(i,n-1) if (ps[i] < ps[i+1]) l[i+1] = i+1; else  l[i+1] = l[i];
-  for (int i = n-2; i >= 0; i--) {
+  vector<int> l(N), r(N,N-1);
+  rep(i,N-1) if (ps[i] < ps[i+1]) l[i+1] = i+1; else  l[i+1] = l[i];
+  for (int i = N-2; i >= 0; i--) {
     if (ps[i] < ps[i+1]) r[i] = i; else r[i] = r[i+1];
   }
 
@@ -45,7 +45,7 @@ int main() {
     swap(a,b);
     a = l[idx[a]];
     b = r[idx[b]];
-    if (a > b) b += n;
+    if (a > b) b += N;
     cout << (b-a+1) << endl;
   }
   return 0;

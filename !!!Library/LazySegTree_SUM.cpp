@@ -25,15 +25,13 @@ typedef modint998244353 mint;
  Add x in range l to r
  LS.apply(l,r+1,x);
 --------------------------------------- */
-using S = ll;
-using F = ll;
-S op(S l, S r) { return max(l, r); }
-S e() { return 0; }
-S mapping(F l, S r) { return r += l; }
-F composition(F l, F r) { return l + r; }
-F id() { return 0; }
-
-
+using tS = ll;
+using tF = ll;
+tS op(tS l, tS r) { return max(l, r); }
+tS e() { return 0; }
+tS mapping(tF l, tS r) { return r += l; }
+tF composition(tF l, tF r) { return l + r; }
+tF id() { return 0; }
 
 /* ---------------------------------------
  [How to]
@@ -46,25 +44,25 @@ F id() { return 0; }
  Get value at index i
  LS.get(i).value.val()
 --------------------------------------- */
-struct S{
+struct tS{
     ll value=0;
     int size=1;
 };
 // 区間和。幅も和
-S op(S a, S b){ return S(a.value+b.value, a.size+b.size); }
+tS op(tS a, tS b){ return tS(a.value+b.value, a.size+b.size); }
 // 単位減。幅はゼロ。op(a,e) → aとなるように
-S e(){ return S(0, 0); }
-using F =  long long;
+tS e(){ return tS(0, 0); }
+using tF =  long long;
 // 写像=代入。葉にxを代入するとモノイドには幅x要素を代入する
-S mapping(F f, S x){
+tS mapping(tF f, tS x){
     if(f!=INF) x.value = f * x.size;
     return x;
 }
 // g(x)が先、f(g(x))を後に適用した場合の関数合成
 // 基本は後勝ちでf。ただしfが処理なしならgをそのまま。
-F composition(F f, F g){ return (f!=INF? f : g); }
+tF composition(tF f, tF g){ return (f!=INF? f : g); }
 // 恒等写像 = 無視されるべき写像
-F id(){ return INF; }
+tF id(){ return INF; }
 
 
 
@@ -79,17 +77,17 @@ F id(){ return INF; }
  Add value x at range l to r
  LS.apply(l, r+1, x) ;
 --------------------------------------- */
-using S = pair<ll,int>;
-using F = ll;
+using tS = pair<ll,int>;
+using tF = ll;
 
-S op(S a, S b){ return std::min(a, b); }
-S e(){ return {INF, -1}; }
-S mapping(F f, S x){
+tS op(tS a, tS b){ return std::min(a, b); }
+tS e(){ return {INF, -1}; }
+tS mapping(tF f, tS x){
     x.first += f;
     return x;
 }
-F composition(F f, F g){ return f+g; }
-F id(){ return 0; }
+tF composition(tF f, tF g){ return f+g; }
+tF id(){ return 0; }
 
 
 /* ---------------------------------------
@@ -100,19 +98,19 @@ F id(){ return 0; }
   Add value x at range l to r
   LS.apply(l, r+1, x) ;
 --------------------------------------- */
-struct S{
+struct tS{
     ll value=0;
     int size=1;
 };
-S op(S a, S b){ return S(a.value+b.value, a.size+b.size); }
-S e(){ return S(0, 0); }
-using F =  long long;
-S mapping(F f, S x){
+tS op(tS a, tS b){ return tS(a.value+b.value, a.size+b.size); }
+tS e(){ return tS(0, 0); }
+using tF =  long long;
+tS mapping(tF f, tS x){
     x.value += f * x.size;
     return x;
 }
-F composition(F f, F g){ return f + g; }
-F id(){ return 0; }
+tF composition(tF f, tF g){ return f + g; }
+tF id(){ return 0; }
 
 
 /* ---------------------------------------
@@ -123,25 +121,25 @@ F id(){ return 0; }
  Add value x at range l to r
  LS.apply(l, r+1, x) ;
 --------------------------------------- */
-using S = mint;
-struct F{
+using tS = mint;
+struct tF{
   mint a,b;
-  F(mint a=1, mint b=0): a(a),b(b){}
+  tF(mint a=1, mint b=0): a(a),b(b){}
 };
-S op(S a, S b){ return a+b; }
-S e(){ return 0; }
-S mapping(F f, S x){
+tS op(S a, S b){ return a+b; }
+tS e(){ return 0; }
+tS mapping(tF f, tS x){
     return a*x + b;
 }
-F composition(F f, F g){
-  return F(f.a * g.a, g.b+g.a*f.a);
+tF composition(tF f, tF g){
+  return tF(f.a * g.a, g.b+g.a*f.a);
 }
-F id(){ return F(1,0); }
+tF id(){ return tF(1,0); }
 
 
 int main(){
   ll N; cin>>N;
-  lazy_segtree<S, op, e, F, mapping, composition, id> LS(vector<int>(N, 0));
+  lazy_segtree<tS, op, e, tF, mapping, composition, id> LS(vector<tS>(N));
   return 0;
 }
 
@@ -154,18 +152,18 @@ int main(){
  ABC449-F問題
  https://atcoder.jp/contests/abc449/submissions/me
 --------------------------------------- */
-struct S { ll val, num;};
-S op(S a, S b) {
+struct tS { ll val, num;};
+tS op(tS a, tS b) {
   if (a.val < b.val) return a;
   if (a.val > b.val) return b;
   a.num += b.num;
   return a;
 }
-S e() { return S(INF,0);}
-typedef ll F;
-S mapping(F f, S x) { x.val += f; return x;}
-F composition(F f, F g) { return f+g;}
-F id() { return 0;}
+tS e() { return tS(INF,0);}
+typedef ll tF;
+tS mapping(tF f, tS x) { x.val += f; return x;}
+tF composition(tF f, tF g) { return f+g;}
+tF id() { return 0;}
 
 
 
@@ -177,29 +175,29 @@ F id() { return 0;}
  ・https://atcoder.jp/contests/abc455/tasks/abc455_f
 --------------------------------------- */
 typedef modint998244353 mint;
-struct S {
+struct tS {
     mint s2=0, s1=0; // s2: ai^2, s1: ai^1
     ll sz=1;
 };
-using F = mint;
-S op(S a, S b) {
+using tF = mint;
+tS op(tS a, tS b) {
     return { (a.s2 + b.s2), (a.s1 + b.s1), (a.sz + b.sz) };
 }
-S e() { return {0, 0, 0}; }
-S mapping(F f, S x) {
+tS e() { return {0, 0, 0}; }
+tS mapping(tF f, tS x) {
     mint new_s2 = (x.s2 + 2 * f * x.s1 + f * f * x.sz);
     mint new_s1 = (x.s1 + f * x.sz);
     return { new_s2, new_s1, x.sz };
 }
-F composition(F f, F g) { return (f + g); }
-F id() { return 0; }
+tF composition(tF f, tF g) { return (f + g); }
+tF id() { return 0; }
 
 int main(){
     ll N,Q;
     cin >> N >> Q;
-    vector<S> A(N);
+    vector<tS> A(N);
     vector<ll> B(N);
-    lazy_segtree<S, op, e, F, mapping, composition, id> LS(A);
+    lazy_segtree<tS, op, e, tF, mapping, composition, id> LS(A);
     vector<ll> ans(Q);
     rep(i,Q) {
         int l,r; ll a;

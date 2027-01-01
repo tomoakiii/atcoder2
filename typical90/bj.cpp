@@ -23,11 +23,11 @@ int main(){
     ll N; cin>>N;
     queue<int> que;
     vector<bool> visit(N);
-    vector S(N,vector<int>(2));
+    vector S(N,vector<int>{});
     rep(i,N) {
         ll u, v; cin>>u>>v; u--,v--;
-        S[i][0] = u;
-        S[i][1] = v;
+        S[u].push_back(i);
+        S[v].push_back(i);
         if(u==i||v==i)que.push(i);
     }
     vector<int> ans;
@@ -37,11 +37,10 @@ int main(){
         que.pop();
         if(visit[q])continue;
         visit[q]=true;
-        ans.push_back(1+q);
         rem--;
-        rep(k,2){
-            int u = S[q][k];
-            if(!visit[u])que.push(u);
+        ans.push_back(1+q);
+        for(auto nx:S[q]){
+            que.push(nx);
         }
     }
     if(rem>0) cout<<-1<<endl;
