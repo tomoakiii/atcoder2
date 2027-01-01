@@ -15,24 +15,32 @@ int main(){
     cin >> N;
     vector<ll> A(N);
     rep(i,N) cin>>A[i];
-
-    string S;
-    cin >> S;
-
-    ll N;
-    cin >> N;
-    vector<string> S(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    vector<ll> dpL(N,-INF),dpR(N,-INF);
+    dpL[0] = A[0];
+    dpL[1] = A[1];
+    for(int i=2;i<N;i++){
+        dpL[i] = dpL[i-2]+A[i];
     }
+    dpR[N-1] = A[N-1];
+    dpR[N-2] = A[N-2];
+    for(int i=N-3;i>=0;i--){
+        dpR[i] = dpR[i+2]+A[i];
+    }
+    ll ans = 0;
+    for(int i=0;i<N;i++){
+        if(i==0){
+            chmax(ans,dpR[0]);
+            continue;
+        }else if(i==N-1){
+            chmax(ans,dpL[N-1]);
+            continue;
+        } else{
+            ll tmp = 0;
+            tmp+=dpL[i-1];
+            tmp+=dpR[i+1];
+            chmax(ans,tmp);
+        }
+    }
+    cout << ans << endl;
     return 0;
 }
