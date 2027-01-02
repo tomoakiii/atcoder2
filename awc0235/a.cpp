@@ -13,25 +13,14 @@ const int INFi = 0x7F0F0F0F;
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    string X; cin>>X;
-
-    int cnt = 0;
-    rep(i,1000){
-        bool flg = false;
-        rep(j,X.size()-2){
-            if(X[j]=='A' && X[j+1]=='R' && X[j+2]=='C'){
-                X[j]='C';
-                X[j+1]='R';
-                X[j+2]='A';
-                cnt++;
-                flg = true;
-                break;
-            }
-        }
-        if(!flg) break;
+    ll N,L;
+    cin >> N >> L;
+    ll ans=0;
+    rep(i,N){
+        int a,b;cin>>a>>b;
+        if(b)continue;
+        if(a>=L)ans++;
     }
-    cout << X.size() << endl;
-    cout<<cnt<<endl;
-    cout << X << endl;
+    cout << ans << endl;
     return 0;
 }

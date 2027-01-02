@@ -7,20 +7,29 @@ template<typename T> inline bool chmax(T &a, T b) { return ((a < b) ? (a = b, tr
 template<typename T> inline bool chmin(T &a, T b) { return ((a > b) ? (a = b, true) : (false)); }
 
 typedef long long ll;
-const ll INF = 0x7F7F7F7F7F7F7F7F;
-const int INFi = 0x7F0F0F0F;
+const ll INF = 0x0F0F0F0F0F0F0F0F;
+const int INFi = 0x0F0F0F0F;
 
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    string r = "";
-    rep(i,24){
-        r = "AR" + r;
+    ll N,C;
+    cin >> N >> C;
+    vector<ll> P(N),T(N);
+    rep(i,N) cin>>P[i]>>T[i];
+    ll ans=0;
+    rep(i,N){
+        if(T[i]==1){
+            C += P[i]/10;
+            ans++;
+        } else {
+            int rm = (100-P[i])/10;
+            if(C>=rm){
+                C -= rm;
+                ans++;
+            }
+        }
     }
-    r.pop_back();
-    rep(i,25){
-        r = r + "RC";
-    }
-    cout << r << endl;
+    cout << ans << " " << C << endl;
     return 0;
 }

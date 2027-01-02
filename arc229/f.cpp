@@ -15,18 +15,31 @@ int main(){
     cin.tie(NULL);
     ll N;
     cin >> N;
-    vector<ll> A(N);
-    rep(i,N) cin>>A[i];
-
-    ll N, M;
-    cin >> N >> M;
-    vector uv(N, vector<ll>{});
-    rep(i,M) {
-        int u,v;
-        cin>>u>>v;
-        u--, v--;
-        uv[u].emplace_back(v);
-        uv[v].emplace_back(u);
+    vector<ll> A(N),B(N);
+    ll all = 0;
+    rep(i,N) {
+        cin>>A[i];
+        all += A[i];
     }
+    rep(i,N) {
+        cin>>B[i];
+        all += B[i];
+    }
+    vector dp(N+1, vector(2, vector<ll>(2,0)));
+    // assume center is 1
+    dp[0][0][0] = A[0];
+    dp[0][0][1] = -INF;
+    dp[0][1][0] = -INF;
+    dp[0][1][1] = 0;
+    for(int i=1;i<N;i++){
+        dp[i][0][0] = max(dp[i-1][0][0] + A[i], dp[i-1][1][0] + B[i-1] + A[i]);
+        dp[i][0][1] = max(dp[i-1][0][1] + A[i], dp[i-1][1][1] + B[i-1] + A[i]);
+        dp[i][1][0] = dp[i-1][0][0] + B[i-1];
+        dp[i][1][1] = dp[i-1][0][1] + B[i-1];
+    }
+    dp[0][0][0] += dp[N-1][1][0] + B[N-1];
+    dp[0][1][1] += dp[N-1][1][0] + B[N-1];
+    ll ans = max(dp[0][0][0], dp[0][1][1]);
+    cout << all - ans << endl;
     return 0;
 }
